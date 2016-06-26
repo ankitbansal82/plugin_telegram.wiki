@@ -4,3 +4,10 @@ You will find numerous guides online on how to expose a web url on your local de
 
 ## Port Forwarding/NAT
 This is where I used Port Forwarding to expose a https webhook on internet.
+
+You will need following 
+* access to your wifi router admin console
+* ip address/hostname  for your development box
+* a domain name _(e.g. myorg.com)_
+* access to change name servers for the domain _(you would get this in the email you recieved when you bought the domain)_
+* basic understanding of router settings
