@@ -35,3 +35,18 @@ Go to NAT or Port Forwarding settings on your router and setup.
 ### Step 4 : Point your domain to your router external ip
 Login to the domain management console (you would have details of this from the registrar you bought the domain)
 And change the NS (Nameserver) to point to the external ip address of the router you figured out in step 1.
+
+
+## Testing it out
+
+1. Start a webserver on localhost port 8443
+you can use either of the commands if you have Ruby or python 
+`python -m SimpleHTTPServer 8443`
+`ruby -run -e httpd . -p 8443`
+
+2. Use your phone which is on mobile network to open http://myorg.com:8443
+And this should show you same results as you would if you try http://localhost:8443
+
+If so that means you have successfully setup your webhook.
+
+Note: For my port forwarding setting to take effect I had to restart my router, which would mean the external IP of my router change. So if you do the same please do remember to repeat step 1 and 4.
