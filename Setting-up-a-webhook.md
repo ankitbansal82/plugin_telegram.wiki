@@ -8,6 +8,30 @@ This is where I used Port Forwarding to expose a https webhook on internet.
 You will need following 
 * access to your wifi router admin console
 * ip address/hostname  for your development box
+* external ip of your router
 * a domain name _(e.g. myorg.com)_
-* access to change name servers for the domain _(you would get this in the email you recieved when you bought the domain)_
+* access to change name servers for the domain _(you would get this in the email you received when you bought the domain)_
 * basic understanding of router settings
+* port no. that you would want to forward to your local dev machine _(e.g. 8443)_
+
+### Step 1 : Figure out external IP of your router
+I just use [Check external ip](http://whatismyipaddress.com/)
+Please note this may change every time your router rebooted.
+
+### Step 2 : Figure of development box IP address
+On windows box use ipconfig /all from a command prompt to check your ip address, _It's usually like 192.168.x.y_
+
+### Step 3 : Setup up forwarding 
+Go to NAT or Port Forwarding settings on your router and setup.  
+> Sample set of values I used to forward port 8443 on my D-Link DSL-2730U router
+> * Custom service: Use any dummy name
+> * external port start: 8443
+> * external port end: 8443
+> * internal port start: 8443
+> * external port end: 8443
+> * protocol: TCP
+> * Remote IP: leave it blank
+
+### Step 4 : Point your domain to your router external ip
+Login to the domain management console (you would have details of this from the registrar you bought the domain)
+And change the NS (Nameserver) to point to the external ip address of the router you figured out in step 1.
